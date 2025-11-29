@@ -35,18 +35,11 @@ const parsedArgs_ = parseArgs({
       short: 'c',
     },
     debug: { type: 'boolean', short: 'd' },
+    profile: { type: 'string' },
   },
 });
 
-const parsedRunnerArgs_ = parseArgs({
-  args: parsedArgs_.positionals,
-  strict: false,
-  options: { profile: { type: 'string' } },
-});
-
 export const parsedArgs = parsedArgs_.values;
-
-export const parsedRunnerArgs = parsedRunnerArgs_.values;
 
 export const uploadPlainBinary = core.getBooleanInput('uploadPlainBinary');
 

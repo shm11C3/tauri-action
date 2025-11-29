@@ -7,7 +7,6 @@ import {
   isDebug,
   isIOS,
   parsedArgs,
-  parsedRunnerArgs,
   projectPath,
   rawArgs,
   retryAttempts,
@@ -28,7 +27,7 @@ export async function buildProject(): Promise<Artifact[]> {
 
   const targetPath = parsedArgs['target'] as string | undefined;
   const configArg = parsedArgs['config'] as string | undefined;
-  const profile = parsedRunnerArgs['profile'] as string | undefined;
+  const profile = parsedArgs['profile'] as string | undefined;
 
   const targetInfo = getTargetInfo(targetPath);
 
@@ -52,9 +51,15 @@ export async function buildProject(): Promise<Artifact[]> {
   if (isAndroid) command = ['android', 'build'];
   if (isIOS) command = ['ios', 'build'];
 
+  const cargoOptions: string[] = [];
+  if (profile) {
+    cargoOptions.push('--profile', profile);
+  }
+
   await runner.execTauriCommand(
     command,
     rawArgs,
+    cargoOptions,
     projectPath,
     targetInfo.platform === 'macos'
       ? {

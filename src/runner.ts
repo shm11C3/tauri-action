@@ -24,6 +24,7 @@ class Runner {
   async execTauriCommand(
     command: string[],
     commandOptions: string[],
+    cargoOptions?: string[],
     cwd?: string,
     env?: Record<string, string>,
     retryAttempts: number = 0,
@@ -35,6 +36,9 @@ class Runner {
     }
 
     args.push(...commandOptions);
+    if (cargoOptions && cargoOptions.length > 0) {
+      args.push('--', ...cargoOptions);
+    }
 
     return retry(
       () => execCommand(this.bin, args, { cwd }, env),
